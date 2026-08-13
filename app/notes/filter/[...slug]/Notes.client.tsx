@@ -11,7 +11,7 @@ import { fetchNotes } from "@/lib/api";
 import { useDebouncedCallback } from "use-debounce";
 import Pagination from "@/components/Pagination/Pagination";
 
-function NotesClient() {
+function NotesClient({ tag }: { tag?: string }) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -22,8 +22,8 @@ function NotesClient() {
   }, 500);
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["notes", search, page],
-    queryFn: () => fetchNotes(search, page),
+    queryKey: ["notes", search, page, tag],
+    queryFn: () => fetchNotes(search, page, 12, tag),
     placeholderData: keepPreviousData,
   });
 

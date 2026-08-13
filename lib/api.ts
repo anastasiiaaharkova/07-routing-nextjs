@@ -18,6 +18,7 @@ const api = axios.create({
 export interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
+  tag: string;
 } 
 
 export interface CreateNoteRequest {
@@ -28,12 +29,13 @@ export interface CreateNoteRequest {
 
 //: functions
 
-export const fetchNotes = async (search: string, page = 1, perPage = 12): Promise<FetchNotesResponse> => {
+export const fetchNotes = async (search: string, page = 1, perPage = 12, tag = ""): Promise<FetchNotesResponse> => {
     const response = await api.get<FetchNotesResponse>('notes', {
         params: {
             search,
             page,
             perPage,
+            ...(tag ? { tag } : {}),
         },
     });
 
